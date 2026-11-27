@@ -1,0 +1,82 @@
+VLSM SUBNETTING CALCULATIONS Project: Justice & Co. Law Associates –
+Phase 1 Task 1: Design and Subnet the Office Network
+
+1. ADDRESSING REQUIREMENT AND ASSUMPTIONS
+
+The project brief requires private IPv4 addressing from 10.0.0.0/8 and
+non-overlapping subnets for: - Staff: VLAN 20 - Management: VLAN 10
+
+The brief does not specify exact host counts. For this proposed
+example: - Staff requirement: 200 hosts - Management requirement: 50
+hosts
+
+These are planning assumptions and should be confirmed with the mentor
+if the client has actual host-count requirements.
+
+2. VLSM METHOD
+
+For each subnet, choose the smallest number of host bits (h) satisfying:
+
+    2^h - 2 >= required usable hosts
+
+The two reserved addresses are the network address and broadcast
+address.
+
+3. STAFF SUBNET – VLAN 20
+
+Assumed requirement: 200 usable hosts
+
+Try 8 host bits: 2^8 - 2 = 256 - 2 = 254 usable hosts
+
+254 is sufficient for 200 hosts.
+
+Prefix: 32 - 8 = /24
+
+Subnet mask: 255.255.255.0
+
+Allocated subnet: Network address: 10.0.0.0/24 First usable address:
+10.0.0.1 Last usable address: 10.0.0.254 Broadcast address: 10.0.0.255
+Usable host capacity: 254 Planned gateway: 10.0.0.1
+
+4. MANAGEMENT SUBNET – VLAN 10
+
+Assumed requirement: 50 usable hosts
+
+Try 6 host bits: 2^6 - 2 = 64 - 2 = 62 usable hosts
+
+62 is sufficient for 50 hosts.
+
+Prefix: 32 - 6 = /26
+
+Subnet mask: 255.255.255.192
+
+Allocated subnet: Network address: 10.0.1.0/26 First usable address:
+10.0.1.1 Last usable address: 10.0.1.62 Broadcast address: 10.0.1.63
+Usable host capacity: 62 Planned gateway: 10.0.1.1
+
+5. SUMMARY
+
+Department VLAN Network Prefix Subnet Mask Usable Hosts Staff 20
+10.0.0.0 /24 255.255.255.0 254 Management 10 10.0.1.0 /26
+255.255.255.192 62
+
+6. OVERLAP AND PRIVATE-RANGE CHECK
+
+Staff range: 10.0.0.0 – 10.0.0.255
+
+Management range: 10.0.1.0 – 10.0.1.63
+
+The ranges do not overlap. Both are inside the private 10.0.0.0/8 block.
+
+7. EXAMPLE END-DEVICE ADDRESSES
+
+MGMT-PC01: 10.0.1.10/26, gateway 10.0.1.1 MGMT-PC02: 10.0.1.11/26,
+gateway 10.0.1.1 STAFF-PC01: 10.0.0.10/24, gateway 10.0.0.1 STAFF-PC02:
+10.0.0.11/24, gateway 10.0.0.1
+
+NOTE
+
+These calculations describe the proposed Task 1 addressing plan. The
+router gateway addresses are planned values; this file does not claim
+that router or switch configuration or connectivity testing has been
+completed.
