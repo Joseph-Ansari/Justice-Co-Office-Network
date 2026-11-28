@@ -55,3 +55,33 @@ Ping statistics for 10.0.1.11:
     Packets: Sent = 4, Received = 3, Lost = 1 (25% loss),
 Approximate round trip times in milli-seconds:
     Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>ping 10.0.0.10
+
+Pinging 10.0.0.10 with 32 bytes of data:
+
+Request timed out.
+Reply from 10.0.0.10: bytes=32 time<1ms TTL=127
+Reply from 10.0.0.10: bytes=32 time=2ms TTL=127
+Reply from 10.0.0.10: bytes=32 time<1ms TTL=127
+
+Ping statistics for 10.0.0.10:
+    Packets: Sent = 4, Received = 3, Lost = 1 (25% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 2ms, Average = 0ms
+
+C:\>ping 10.0.0.11
+
+Pinging 10.0.0.11 with 32 bytes of data:
+
+Reply from 10.0.0.11: bytes=32 time=10ms TTL=128
+Reply from 10.0.0.11: bytes=32 time<1ms TTL=128
+Reply from 10.0.0.11: bytes=32 time<1ms TTL=128
+Reply from 10.0.0.11: bytes=32 time<1ms TTL=128
+
+Ping statistics for 10.0.0.11:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 10ms, Average = 2ms
+
+C:\>
