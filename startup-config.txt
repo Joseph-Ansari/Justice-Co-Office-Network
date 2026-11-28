@@ -1,7 +1,7 @@
-R1-Office#show running-config 
+R1-Office#show running-config
 Building configuration...
 
-Current configuration : 790 bytes
+Current configuration : 890 bytes
 !
 version 15.4
 no service timestamps log datetime msec
@@ -66,6 +66,8 @@ interface GigabitEthernet0/0/2
  shutdown
 !
 ip classless
+ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/0/0.10 
+ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/0/0.20 
 !
 ip flow-export version 9
 !
@@ -85,6 +87,3 @@ line vty 0 4
 !
 !
 end
-
-
-R1-Office#
