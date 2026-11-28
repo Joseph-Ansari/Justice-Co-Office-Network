@@ -1,82 +1,76 @@
-VLSM SUBNETTING CALCULATIONS Project: Justice & Co. Law Associates –
-Phase 1 Task 1: Design and Subnet the Office Network
+SUBNET CALCULATIONS
+Justice & Co. Law Associates
 
-1. ADDRESSING REQUIREMENT AND ASSUMPTIONS
+==================================================
+1. MANAGEMENT NETWORK
+==================================================
 
-The project brief requires private IPv4 addressing from 10.0.0.0/8 and
-non-overlapping subnets for: - Staff: VLAN 20 - Management: VLAN 10
+Department: Management
+VLAN ID: 10
 
-The brief does not specify exact host counts. For this proposed
-example: - Staff requirement: 200 hosts - Management requirement: 50
-hosts
+Network Address:       10.0.1.0
+CIDR Notation:         /26
+Subnet Mask:           255.255.255.192
+Wildcard Mask:         0.0.0.63
+Total Addresses:       64
+Usable Host Addresses: 62
+First Usable IP:       10.0.1.1
+Last Usable IP:        10.0.1.62
+Broadcast Address:     10.0.1.63
+Default Gateway:       10.0.1.1
 
-These are planning assumptions and should be confirmed with the mentor
-if the client has actual host-count requirements.
+Host Requirement (Assumed): 50
 
-2. VLSM METHOD
+Calculation:
+32 - 26 = 6 host bits
+2^6 = 64 total addresses
+64 - 2 = 62 usable host addresses
 
-For each subnet, choose the smallest number of host bits (h) satisfying:
+==================================================
+2. STAFF NETWORK
+==================================================
 
-    2^h - 2 >= required usable hosts
+Department: Staff
+VLAN ID: 20
 
-The two reserved addresses are the network address and broadcast
-address.
+Network Address:       10.0.0.0
+CIDR Notation:         /24
+Subnet Mask:           255.255.255.0
+Wildcard Mask:         0.0.0.255
+Total Addresses:       256
+Usable Host Addresses: 254
+First Usable IP:       10.0.0.1
+Last Usable IP:        10.0.0.254
+Broadcast Address:     10.0.0.255
+Default Gateway:       10.0.0.1
 
-3. STAFF SUBNET – VLAN 20
+Host Requirement (Assumed): 200
 
-Assumed requirement: 200 usable hosts
+Calculation:
+32 - 24 = 8 host bits
+2^8 = 256 total addresses
+256 - 2 = 254 usable host addresses
 
-Try 8 host bits: 2^8 - 2 = 256 - 2 = 254 usable hosts
+==================================================
+3. IP ADDRESS ASSIGNMENTS
+==================================================
 
-254 is sufficient for 200 hosts.
+Management:
+MGMT-PC01: 10.0.1.10/26
+MGMT-PC02: 10.0.1.11/26
 
-Prefix: 32 - 8 = /24
+Staff:
+STAFF-PC01: 10.0.0.10/24
+STAFF-PC02: 10.0.0.11/24
 
-Subnet mask: 255.255.255.0
+==================================================
+4. ADDRESSING SUMMARY
+==================================================
 
-Allocated subnet: Network address: 10.0.0.0/24 First usable address:
-10.0.0.1 Last usable address: 10.0.0.254 Broadcast address: 10.0.0.255
-Usable host capacity: 254 Planned gateway: 10.0.0.1
+Management Network: 10.0.1.0/26
+Staff Network:      10.0.0.0/24
 
-4. MANAGEMENT SUBNET – VLAN 10
+Both networks belong to the private IPv4 address space
+10.0.0.0/8.
 
-Assumed requirement: 50 usable hosts
-
-Try 6 host bits: 2^6 - 2 = 64 - 2 = 62 usable hosts
-
-62 is sufficient for 50 hosts.
-
-Prefix: 32 - 6 = /26
-
-Subnet mask: 255.255.255.192
-
-Allocated subnet: Network address: 10.0.1.0/26 First usable address:
-10.0.1.1 Last usable address: 10.0.1.62 Broadcast address: 10.0.1.63
-Usable host capacity: 62 Planned gateway: 10.0.1.1
-
-5. SUMMARY
-
-Department VLAN Network Prefix Subnet Mask Usable Hosts Staff 20
-10.0.0.0 /24 255.255.255.0 254 Management 10 10.0.1.0 /26
-255.255.255.192 62
-
-6. OVERLAP AND PRIVATE-RANGE CHECK
-
-Staff range: 10.0.0.0 – 10.0.0.255
-
-Management range: 10.0.1.0 – 10.0.1.63
-
-The ranges do not overlap. Both are inside the private 10.0.0.0/8 block.
-
-7. EXAMPLE END-DEVICE ADDRESSES
-
-MGMT-PC01: 10.0.1.10/26, gateway 10.0.1.1 MGMT-PC02: 10.0.1.11/26,
-gateway 10.0.1.1 STAFF-PC01: 10.0.0.10/24, gateway 10.0.0.1 STAFF-PC02:
-10.0.0.11/24, gateway 10.0.0.1
-
-NOTE
-
-These calculations describe the proposed Task 1 addressing plan. The
-router gateway addresses are planned values; this file does not claim
-that router or switch configuration or connectivity testing has been
-completed.
+The two subnets do not overlap.
