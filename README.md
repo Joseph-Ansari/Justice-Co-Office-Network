@@ -50,7 +50,7 @@ Detailed subnet calculations are available in `subnet_calc.txt`.
 - VLAN 20: Staff
 - Fa0/1–Fa0/2: Management access ports
 - Fa0/3–Fa0/4: Staff access ports
-- Gig0/1: Trunk connection to the router
+- Gi0/1: Trunk connection to the router
 - Allowed trunk VLANs: 10, 20
 
 ## 6. Router Configuration
@@ -61,7 +61,7 @@ The router uses Router-on-a-Stick configuration.
 - G0/0/0.20: Staff VLAN gateway
 - 802.1Q encapsulation is used to identify VLAN traffic.
 
-See `startup-config.txt` for the exported router configuration.
+See `router startup-config.txt` for the exported saved router configuration.
 
 ## 7. Verification
 
@@ -78,10 +78,11 @@ Actual test results are stored in the `outputs/` directory.
 |---|---|
 | `subnet_calc.txt` | Subnetting calculations |
 | `network_topology.png` | Network topology diagram |
-| `startup-config.txt` | Router configuration |
+| `router startup-config.txt` | Saved router configuration |
 | `Justice-Co-Office-Network-Task2.pkt` | Packet Tracer project |
 | `outputs/ping.txt` | Ping test results |
 | `outputs/traceroute.txt` | Traceroute results |
+| `outputs/routing-table.txt` | Router routing table |
 
 ## 9. Design Assumptions
 
