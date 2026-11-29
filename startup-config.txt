@@ -1,7 +1,9 @@
-R1-Office#show running-config
-Building configuration...
+R1-Office
+Saved Router Configuration
+Command: show startup-config
 
-Current configuration : 890 bytes
+Using 790 bytes
+
 !
 version 15.4
 no service timestamps log datetime msec
@@ -66,8 +68,6 @@ interface GigabitEthernet0/0/2
  shutdown
 !
 ip classless
-ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/0/0.10 
-ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/0/0.20 
 !
 ip flow-export version 9
 !
