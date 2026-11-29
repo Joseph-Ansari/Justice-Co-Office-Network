@@ -1,3 +1,10 @@
+# Ping Connectivity Verification
+
+**Run from:** Management-PC1  
+**Source IP:** 10.0.1.10  
+**Device:** Cisco Packet Tracer
+
+```text
 Cisco Packet Tracer PC Command Line 1.0
 
 C:\>ping 10.0.0.1
@@ -83,3 +90,11 @@ Ping statistics for 10.0.1.11:
     Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
 Approximate round trip times in milli-seconds:
     Minimum = 0ms, Maximum = 1ms, Average = 0ms
+```
+
+## Summary
+
+- All six ping tests completed successfully.
+- Each test received 4 out of 4 replies.
+- All tests recorded 0% packet loss.
+- Cross-VLAN connectivity from Management-PC1 (10.0.1.10) to Staff-PC-1 (10.0.0.10) was successful.
