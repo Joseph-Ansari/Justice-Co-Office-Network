@@ -61,7 +61,7 @@ The router uses Router-on-a-Stick configuration.
 - G0/0/0.20: Staff VLAN gateway
 - 802.1Q encapsulation is used to identify VLAN traffic.
 
-See `router startup-config.txt` for the exported saved router configuration.
+See `router-startup-config.txt` for the exported saved router configuration.
 
 ## 7. Verification
 
@@ -78,7 +78,7 @@ Actual test results are stored in the `outputs/` directory.
 |---|---|
 | `subnet_calc.txt` | Subnetting calculations |
 | `network_topology.png` | Network topology diagram |
-| `router startup-config.txt` | Saved router configuration |
+| `router-startup-config.txt` | Saved router configuration |
 | `Justice-Co-Office-Network-Task2.pkt` | Packet Tracer project |
 | `outputs/ping.txt` | Ping test results |
 | `outputs/traceroute.txt` | Traceroute results |
