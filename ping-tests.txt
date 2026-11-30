@@ -1,0 +1,64 @@
+
+NETWORK CONNECTIVITY TEST RESULTS
+Project: Justice & Co. Law Associates
+Environment: Cisco Packet Tracer
+Testing Device: Management PC 1
+Source IP: 10.0.1.10
+
+==================================================
+TEST 1: SAME-VLAN CONNECTIVITY
+==================================================
+
+Command: ping 10.0.1.11
+Destination: Management PC 2
+Result: SUCCESSFUL
+
+Packets Sent: 4
+Packets Received: 4
+Packets Lost: 0 (0% loss)
+
+==================================================
+TEST 2: INTER-VLAN CONNECTIVITY
+==================================================
+
+Command: ping 10.0.0.10
+Destination: Staff PC 1
+
+First Attempt:
+Packets Sent: 4
+Packets Received: 3
+Packets Lost: 1 (25% loss)
+
+Second Attempt:
+Packets Sent: 4
+Packets Received: 4
+Packets Lost: 0 (0% loss)
+
+Result: SUCCESSFUL
+
+Note: The first attempt experienced one timeout. The second attempt completed successfully.
+
+==================================================
+TEST 3: DEFAULT GATEWAY CONNECTIVITY
+==================================================
+
+Command: ping 10.0.0.1
+Destination: Staff VLAN Default Gateway
+Result: SUCCESSFUL
+
+Packets Sent: 4
+Packets Received: 4
+Packets Lost: 0 (0% loss)
+
+==================================================
+FINAL SUMMARY
+==================================================
+
+1. Same-VLAN communication: PASS
+2. Inter-VLAN communication: PASS
+3. Default gateway connectivity: PASS
+
+Conclusion:
+All three connectivity tests were successfully completed.
+The router-on-a-stick configuration supports communication
+between Management VLAN 10 and Staff VLAN 20.
