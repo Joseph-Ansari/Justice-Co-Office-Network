@@ -1,14 +1,21 @@
-# Redundant Core Network Design
+# Office Network Design and Configuration
 ## Justice & Co. Law Associates
 
-**Project:** Office Network Design and Configuration  
-**Client:** Justice & Co. Law Associates  
-**Technology:** Cisco Packet Tracer, Cisco IOS, Wireshark  
-**Internship:** Ezitech  
-**Intern:** Mohammad Yousuf  
-**Project Phase:** Phase 1  
-**Task:** Task 3 of 3 – Traffic Capture and Project Handover  
-**Status:** Completed with documented capture scope
+![Project](https://img.shields.io/badge/Project-Office%20Network%20Design-blue)
+![Technology](https://img.shields.io/badge/Technology-Cisco%20Packet%20Tracer-1BA0D7)
+![Status](https://img.shields.io/badge/Status-Phase%201%20Handover-success)
+
+| Project Information | Details |
+|---|---|
+| **Client** | Justice & Co. Law Associates |
+| **Project** | Office Network Design and Configuration |
+| **Project Phase** | Phase 1 |
+| **Internship** | Ezitech |
+| **Intern** | Mohammad Yousuf |
+| **Task** | Task 3 of 3 |
+| **Category** | Networking |
+| **Simulation Platform** | Cisco Packet Tracer |
+| **Traffic Analysis Tool** | Wireshark |
 
 ---
 
@@ -18,44 +25,48 @@ This project involves designing, configuring, testing, and documenting a small o
 
 The network separates Management and Staff devices into two logical networks using Virtual Local Area Networks (VLANs). Inter-VLAN communication is implemented through router-on-a-stick configuration, allowing devices in separate VLANs to communicate through a configured router.
 
-The project was developed and tested in Cisco Packet Tracer. Network configurations, addressing information, connectivity test results, topology documentation, and supporting Wireshark capture evidence are included in this repository.
+The network was developed and tested using Cisco Packet Tracer. The project includes the network topology, IPv4 addressing plan, router and switch configurations, connectivity test records, Wireshark capture evidence, and supporting handover documentation.
 
-The main objectives are:
+### Project Objectives
 
 - Design a structured office network topology.
 - Separate Management and Staff devices using VLANs.
 - Configure inter-VLAN routing.
 - Assign appropriate IPv4 addresses and default gateways.
-- Verify connectivity between network devices.
+- Verify connectivity between devices in different VLANs.
 - Capture and examine ARP and ICMP traffic using Wireshark.
-- Organize all project artefacts into a client-ready handover package.
+- Organize all project artefacts into a structured handover repository.
 
-**Scope note:** The current implementation is a foundational two-VLAN office network. Although the project title refers to a redundant core design, this Phase 1 implementation does not include a second core switch, redundant router, or failover mechanism.
+### Implementation Scope
+
+This Phase 1 implementation consists of one router, one switch, and four end devices. It demonstrates VLAN segmentation and inter-VLAN routing.
+
+Although the project title refers to a redundant core network design, actual device redundancy, failover, and redundant links are not implemented in this Phase 1 topology.
 
 ---
 
 ## 2. Network Topology
 
-The network consists of:
+The office network consists of:
 
-- One Cisco ISR 4331 router (`R1-Office`)
-- One Cisco Catalyst 2960 switch (`SW1-Office`)
-- Two Management PCs
-- Two Staff PCs
-- Two VLANs
-- One router trunk connection to the switch
+- One Cisco ISR 4331 router.
+- One Cisco Catalyst 2960 switch.
+- Two Management PCs.
+- Two Staff PCs.
+- Two VLANs.
+- One 802.1Q trunk connection between the router and switch.
 
-### Network Topology Diagram
+### Actual Network Topology
 
-![Network Topology](docs/network-topology.png)
+![Actual Packet Tracer Network Topology](docs/network-topology.png)
 
 The topology separates Management and Staff devices into their respective VLANs. The router provides the default gateway for each VLAN and enables communication between the two networks.
 
 ### Conceptual Network Illustration
 
-![Network Overview Illustration](docs/network-overview-illustration.png)
+![Conceptual Network Overview](docs/network-overview-illustration.png)
 
-*Note: This is a conceptual illustration. The Packet Tracer topology screenshot represents the actual implemented network.*
+*Note: The conceptual illustration is provided for visual understanding. The Packet Tracer topology image represents the actual implemented network.*
 
 ---
 
@@ -72,16 +83,18 @@ The topology separates Management and Staff devices into their respective VLANs.
 
 ---
 
-## 4. IPv4 Addressing and VLAN Plan
+## 4. IPv4 Addressing Plan
 
-The network uses two separate IPv4 subnets.
+The network uses two separate IPv4 subnets to logically separate the Management and Staff departments.
 
-| VLAN | Department | Network Address | Subnet Mask | Default Gateway |
+### VLAN and Subnet Information
+
+| VLAN ID | Department | Network Address | Subnet Mask | Default Gateway |
 |---|---|---|---|---|
-| 10 | Management | 10.0.1.0/26 | 255.255.255.192 | 10.0.1.1 |
-| 20 | Staff | 10.0.0.0/24 | 255.255.255.0 | 10.0.0.1 |
+| 10 | MANAGEMENT | 10.0.1.0/26 | 255.255.255.192 | 10.0.1.1 |
+| 20 | STAFF | 10.0.0.0/24 | 255.255.255.0 | 10.0.0.1 |
 
-### Device Addressing Table
+### End-Device Addressing
 
 | Device | VLAN | IPv4 Address | Subnet Mask | Default Gateway |
 |---|---:|---|---|---|
@@ -92,45 +105,72 @@ The network uses two separate IPv4 subnets.
 
 ### Subnet Details
 
-**VLAN 10 – Management**
+**VLAN 10 – MANAGEMENT**
 
-- Network: `10.0.1.0/26`
+- Network address: `10.0.1.0/26`
 - First usable address: `10.0.1.1`
 - Last usable address: `10.0.1.62`
 - Broadcast address: `10.0.1.63`
 - Default gateway: `10.0.1.1`
 
-**VLAN 20 – Staff**
+**VLAN 20 – STAFF**
 
-- Network: `10.0.0.0/24`
+- Network address: `10.0.0.0/24`
 - First usable address: `10.0.0.1`
 - Last usable address: `10.0.0.254`
 - Broadcast address: `10.0.0.255`
 - Default gateway: `10.0.0.1`
 
-The separate subnets provide logical segmentation between the two departments.
+The separate subnets provide logical network segmentation between the two departments.
+
+For additional details, refer to [`docs/addressing-plan.md`](docs/addressing-plan.md).
 
 ---
 
-## 5. VLAN and Routing Configuration
+## 5. VLAN and Switch Configuration
 
-### VLAN Configuration
-
-The switch uses the following VLAN assignments:
+Two VLANs are configured on the Cisco Catalyst 2960 switch.
 
 | VLAN ID | VLAN Name | Department |
 |---|---|---|
 | 10 | MANAGEMENT | Management |
 | 20 | STAFF | Staff |
 
-### Router-on-a-Stick Configuration
+### Switch Port Assignments
 
-The router uses subinterfaces on its GigabitEthernet interface to provide routing between VLANs.
+| Switch Port | VLAN | Connected Device |
+|---|---:|---|
+| FastEthernet0/1 | 10 | MGMT-PC01 |
+| FastEthernet0/2 | 10 | MGMT-PC02 |
+| FastEthernet0/3 | 20 | STAFF-PC01 |
+| FastEthernet0/4 | 20 | STAFF-PC02 |
+| GigabitEthernet0/1 | Trunk | R1-Office |
 
-Representative configuration:
+### Trunk Configuration
+
+The router-facing switch interface uses 802.1Q trunking to carry traffic for VLANs 10 and 20.
+
+```cisco
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+```
+
+The trunk is restricted to the VLANs used by this project.
+
+---
+
+## 6. Router Configuration and Inter-VLAN Routing
+
+Inter-VLAN routing is implemented using the router-on-a-stick method.
+
+The router uses two subinterfaces on its GigabitEthernet0/0/0 physical interface.
+
+### Router Subinterface Configuration
 
 ```cisco
 interface GigabitEthernet0/0/0
+ no ip address
  no shutdown
 
 interface GigabitEthernet0/0/0.10
@@ -142,63 +182,68 @@ interface GigabitEthernet0/0/0.20
  ip address 10.0.0.1 255.255.255.0
 ```
 
-### Switch Trunk Configuration
+Each subinterface acts as the default gateway for its respective VLAN.
 
-The switch port connected to the router is configured as a trunk to carry traffic for both VLANs.
+### Routing Table
 
-Representative configuration:
+The router maintains directly connected routes for both office networks.
 
-```cisco
-interface GigabitEthernet0/1
- switchport mode trunk
-```
+| Destination Network | Route Type | Interface |
+|---|---|---|
+| 10.0.1.0/26 | Connected | G0/0/0.10 |
+| 10.0.0.0/24 | Connected | G0/0/0.20 |
 
-The complete device configurations are available in:
+### Default Route Consideration
 
-- [`configs/router-config.txt`](configs/router-config.txt)
-- [`configs/switch-config.txt`](configs/switch-config.txt)
+A static default route is intentionally not configured in this Phase 1 implementation.
 
-*The complete configuration files should be treated as the authoritative configuration records. The snippets above summarize the main VLAN routing and trunking configuration.*
+Both VLAN networks are directly connected to the office router. Therefore, inter-VLAN communication is handled through the router's configured subinterfaces and does not require a default route.
+
+A default route would be used if the office network were connected to an external network or ISP. In a future deployment, the route would point towards the appropriate upstream gateway.
+
+External routing and ISP connectivity are outside the scope of this Phase 1 implementation.
 
 ---
 
-## 6. Network Connectivity Testing
+## 7. Network Connectivity Testing
 
-Connectivity was tested from the Management PC using ping commands.
+Connectivity testing was performed using the ping utility from the Management PC.
 
-### Test Results
+The tests were used to verify communication within the Management VLAN, communication with the router gateways, and inter-VLAN connectivity.
 
-| Source Device | Destination | Destination Address | Result |
+### Confirmed Test Results
+
+| Source | Destination | Destination IP | Result |
 |---|---|---|---|
 | MGMT-PC01 | MGMT-PC02 | 10.0.1.11 | Successful |
+| MGMT-PC01 | Management Gateway | 10.0.1.1 | Successful |
 | MGMT-PC01 | Staff Gateway | 10.0.0.1 | Successful |
-| MGMT-PC01 | STAFF-PC01 | 10.0.0.10 | Successful on subsequent test |
-| MGMT-PC01 | STAFF-PC02 | 10.0.0.11 | Refer to saved test log |
-| MGMT-PC01 | Management Gateway | 10.0.1.1 | Refer to saved test log |
+| MGMT-PC01 | STAFF-PC01 | 10.0.0.10 | Successful on subsequent attempt |
 
-The connectivity tests verify communication within the Management VLAN and routing towards the Staff network.
+The complete test records are provided in [`outputs/ping-tests.txt`](outputs/ping-tests.txt).
 
-### Test Evidence
+### Initial Inter-VLAN Ping Observation
 
-The test records are available in:
+During the initial ping test from MGMT-PC01 to STAFF-PC01 (`10.0.0.10`), one packet was lost out of four attempts.
 
-- [`outputs/ping-tests.txt`](outputs/ping-tests.txt)
+This initial packet loss is consistent with the ARP resolution process. When the destination or next-hop MAC address is not already available in the ARP cache, the host may need to perform ARP resolution before the first ICMP exchange completes.
 
-Additional ping and traceroute output files should be included in the `outputs/` folder if they are part of the final Task 2 evidence.
+A subsequent ping test completed successfully with 0% packet loss.
+
+This behaviour was documented as an initial address-resolution observation rather than treated as a persistent connectivity fault.
 
 ---
 
-## 7. Wireshark Traffic Capture and Analysis
+## 8. Wireshark Traffic Capture and Analysis
 
 Wireshark was used to capture and inspect network traffic generated during a ping test.
 
-### Capture File
+### Capture Artefacts
 
-[`outputs/ping_capture.pcap`](outputs/ping_capture.pcap)
+- Capture file: [`outputs/ping_capture.pcap`](outputs/ping_capture.pcap)
+- Screenshot: [`outputs/wireshark-capture.png`](outputs/wireshark-capture.png)
 
-### Screenshot Evidence
-
-![Wireshark Capture](outputs/wireshark-capture.png)
+![Wireshark Capture Evidence](outputs/wireshark-capture.png)
 
 ### Capture Environment
 
@@ -212,17 +257,19 @@ Wireshark was used to capture and inspect network traffic generated during a pin
 | Test protocol | ICMP |
 | Supporting protocol | ARP |
 
-**Capture scope clarification:** This capture was performed on the Windows host while testing connectivity to the host's actual network gateway (`192.168.1.1`). It is separate from the simulated Cisco Packet Tracer network. Packet Tracer's simulated PC traffic does not automatically appear on the Windows host's physical network interface.
+**Capture scope clarification:** The supplied capture was performed on the Windows host while testing connectivity to the host's actual network gateway (`192.168.1.1`). It is a separate host-side capture, not a capture of traffic between the simulated Packet Tracer PCs.
+
+Cisco Packet Tracer simulates network traffic internally. Its simulated PC traffic does not automatically appear on the Windows host's physical Ethernet or Wi-Fi interface.
 
 ### ARP Analysis
 
 Address Resolution Protocol (ARP) is used to discover the MAC address associated with an IPv4 address on the local network.
 
-During a typical first-time communication with a local gateway:
+During communication with a local gateway:
 
 1. The host checks whether the destination's MAC address is already available in its ARP cache.
 2. If the mapping is unknown, the host broadcasts an ARP request.
-3. The device that owns the requested IPv4 address can respond with an ARP reply containing its MAC address.
+3. The device owning the requested IPv4 address can respond with an ARP reply.
 4. The host can then use the resolved MAC address to send Ethernet frames.
 
 Useful Wireshark display filter:
@@ -238,7 +285,7 @@ Internet Control Message Protocol (ICMP) is used by the ping utility to test net
 An IPv4 ping exchange normally contains:
 
 - **ICMP Echo Request:** Type 8, sent by the source host.
-- **ICMP Echo Reply:** Type 0, returned by the destination.
+- **ICMP Echo Reply:** Type 0, returned by the destination host.
 
 A successful exchange indicates that the destination responded to the ICMP request.
 
@@ -254,19 +301,19 @@ To display both ARP and ICMP packets:
 arp || icmp
 ```
 
-### Analysis Summary
+### Capture Analysis Summary
 
-The capture is intended to demonstrate the relationship between ARP address resolution and ICMP connectivity testing.
+The Wireshark capture provides packet-level evidence for examining ARP address resolution and ICMP connectivity testing on the Windows host's network.
 
-ARP helps the host discover the local gateway's MAC address when necessary. ICMP Echo Request and Echo Reply packets are then used to test reachability.
+ARP helps identify the local gateway's MAC address when necessary. ICMP Echo Request and Echo Reply packets are used to test network reachability.
 
-The saved PCAP file provides packet-level evidence for reviewing the captured traffic. The capture should not be interpreted as evidence of communication between the simulated Packet Tracer PCs because it was collected on the Windows host outside Packet Tracer.
+The capture is included as supporting traffic-analysis evidence. It is not presented as a packet capture of the simulated Packet Tracer office network.
 
 ---
 
-## 8. Repository Structure
+## 9. Repository Structure
 
-The project files are organized as follows:
+The project artefacts are organized into the following directory structure:
 
 ```text
 Justice-Co-Office-Network/
@@ -292,95 +339,115 @@ Justice-Co-Office-Network/
     └── Justice-Co-Office-Network-Task3.pkt
 ```
 
-### Folder Description
+### Directory Descriptions
 
-| Folder / File | Purpose |
+| Directory / File | Purpose |
 |---|---|
 | `configs/` | Router and switch configuration files |
 | `docs/` | Addressing plan, topology images, and handover checklist |
-| `outputs/` | Connectivity test results and Wireshark evidence |
+| `outputs/` | Connectivity test records and Wireshark evidence |
 | `packet-tracer/` | Cisco Packet Tracer project file |
 | `README.md` | Main project documentation and handover guide |
 
 ---
 
-## 9. Deployment and Verification Instructions
+## 10. Deployment and Verification Instructions
 
-The following steps can be used to review and reproduce the simulated network.
+The following instructions can be used to review and reproduce the simulated network.
 
-### Step 1: Open the Network Project
+### Step 1: Open the Packet Tracer Project
 
 1. Install or open Cisco Packet Tracer.
 2. Navigate to the `packet-tracer/` directory.
 3. Open `Justice-Co-Office-Network-Task3.pkt`.
 4. Review the router, switch, PCs, and network connections.
 
-### Step 2: Review Device Configurations
+### Step 2: Review Router Configuration
 
-1. Open the router CLI.
-2. Inspect the router configuration.
-3. Review the router subinterfaces for VLAN 10 and VLAN 20.
-4. Open the switch CLI.
-5. Verify VLAN membership and trunk configuration.
-
-Useful verification commands:
+Open the router CLI and run:
 
 ```cisco
+enable
+show running-config
 show ip interface brief
 show ip route
-show vlan brief
-show interfaces trunk
-show running-config
 ```
 
-### Step 3: Verify Connectivity
+Verify that:
 
-From the Management PC command prompt, run:
+- The router hostname is `R1-Office`.
+- The physical router interface is operational.
+- Subinterface G0/0/0.10 has address `10.0.1.1/26`.
+- Subinterface G0/0/0.20 has address `10.0.0.1/24`.
+- Both VLAN networks appear as directly connected routes.
+
+### Step 3: Review Switch Configuration
+
+Open the switch CLI and run:
+
+```cisco
+enable
+show running-config
+show vlan brief
+show interfaces trunk
+```
+
+Verify that:
+
+- VLAN 10 is named MANAGEMENT.
+- VLAN 20 is named STAFF.
+- Fa0/1 and Fa0/2 belong to VLAN 10.
+- Fa0/3 and Fa0/4 belong to VLAN 20.
+- Gi0/1 operates as an 802.1Q trunk.
+- The trunk allows VLANs 10 and 20.
+
+### Step 4: Verify Connectivity
+
+From MGMT-PC01, open the command prompt and run:
 
 ```text
 ping 10.0.1.11
-ping 10.0.0.10
-ping 10.0.0.11
 ping 10.0.1.1
 ping 10.0.0.1
+ping 10.0.0.10
+ping 10.0.0.11
 ```
 
-Compare the results with the saved test records in the `outputs/` directory.
+Compare the results with the records in `outputs/ping-tests.txt`.
 
-### Step 4: Inspect the Wireshark Capture
+### Step 5: Inspect the Wireshark Capture
 
-1. Open Wireshark on a Windows computer.
+1. Open Wireshark.
 2. Select **File → Open**.
 3. Open `outputs/ping_capture.pcap`.
 4. Apply the `arp` display filter to inspect ARP packets.
 5. Apply the `icmp` display filter to inspect ICMP packets.
-6. Review Echo Request and Echo Reply packets where present.
+6. Review the captured Echo Request and Echo Reply packets where present.
 
 The supplied capture represents the separately documented Windows host-to-gateway test.
 
 ---
 
-## 10. Security and Network Design Considerations
+## 11. Security and Future Improvements
 
-The project uses VLAN segmentation to logically separate Management and Staff devices.
+The current network provides basic logical segmentation through VLANs and separate IPv4 subnets.
 
-The design provides a foundation for further network improvements, including:
+The following improvements could be considered in a future phase:
 
-- Access Control Lists (ACLs) to restrict communication between departments.
-- Port security on access switch ports.
+- Access Control Lists (ACLs) to control communication between departments.
+- Switch port security on access ports.
 - Secure device administration using SSH.
-- Strong administrative passwords.
-- Dedicated management access policies.
-- DHCP services for automated address assignment.
+- Strong administrative authentication.
+- Dedicated network management policies.
+- DHCP services for automated IP address assignment.
 - Redundant network devices and links for high availability.
+- External gateway and ISP connectivity.
 
-These are possible future enhancements and should not be considered implemented unless they are present in the supplied configurations and Packet Tracer project.
+These are future enhancements and are not claimed as implemented in the current Phase 1 topology.
 
 ---
 
-## 11. Final Handover Checklist
-
-The following checklist summarizes the project artefacts and review requirements.
+## 12. Final Handover Checklist
 
 ### Network Design
 
@@ -388,52 +455,55 @@ The following checklist summarizes the project artefacts and review requirements
 - [x] IPv4 addressing plan documented.
 - [x] Management and Staff VLANs defined.
 - [x] Router-on-a-stick design implemented.
-- [x] Packet Tracer project included.
+- [x] Packet Tracer project prepared.
 
 ### Configuration
 
 - [x] Router configuration exported.
 - [x] Switch configuration exported.
+- [x] VLAN assignments configured.
+- [x] Trunk restricted to VLANs 10 and 20.
 - [x] Configuration files organized in `configs/`.
 
 ### Testing and Evidence
 
 - [x] Network connectivity tests performed.
-- [x] Ping test records organized in `outputs/`.
+- [x] Ping test records organized.
+- [x] Initial inter-VLAN ping observation documented.
 - [x] Wireshark capture file included.
 - [x] Wireshark screenshot included.
-- [x] ARP and ICMP analysis documented with capture scope clarified.
+- [x] ARP and ICMP analysis documented.
+- [x] Wireshark capture scope clarified.
 
 ### Documentation and Handover
 
 - [x] README documentation prepared.
 - [x] Addressing plan included.
-- [x] Network diagrams included.
+- [x] Network topology images included.
 - [x] Handover checklist provided.
-- [ ] GitHub repository reviewed and all files committed.
-- [ ] GitHub repository visibility set to Public.
-- [ ] GitHub Pages configured, if required for the submission.
-
-*Checklist items should be marked complete only after the corresponding files and settings have been verified in the final repository.*
-
----
-
-## 12. Conclusion
-
-The project demonstrates the design and configuration of a segmented office network using Cisco Packet Tracer.
-
-Management and Staff devices are assigned to separate VLANs and IPv4 subnets. Router-on-a-stick configuration provides inter-VLAN routing, while connectivity testing verifies communication across the network.
-
-The repository consolidates the Packet Tracer implementation, device configurations, addressing documentation, test records, and Wireshark capture evidence into a structured handover package.
-
-This Phase 1 implementation provides a foundation for future improvements involving network security, access control, redundancy, and infrastructure management.
+- [x] Default-route scope documented.
+- [ ] Final repository changes committed and pushed.
+- [ ] GitHub repository visibility verified as Public.
+- [ ] GitHub Pages configured, if required by the submission.
 
 ---
 
-## 13. Project Repository
+## 13. Conclusion
 
-**Repository:** Justice & Co. Law Associates – Office Network Design  
+The project demonstrates the design, configuration, and testing of a segmented office network for Justice & Co. Law Associates.
+
+Management and Staff devices are assigned to separate VLANs and IPv4 subnets. Router-on-a-stick configuration provides inter-VLAN routing, while connectivity tests verify communication between devices across the network.
+
+The repository consolidates the Packet Tracer implementation, router and switch configurations, addressing documentation, connectivity test records, Wireshark capture evidence, and handover documentation.
+
+The Phase 1 implementation provides a foundation for future improvements involving network security, access control, external connectivity, and network redundancy.
+
+---
+
+## 14. Project Repository and Submission
+
+**Project:** Justice & Co. Law Associates – Office Network Design  
 **Platform:** GitHub  
-**Submission:** Public repository URL
+**Repository:** Public GitHub repository
 
-The repository contains the project implementation and supporting documentation for technical review and handover.
+This repository contains the network implementation, supporting configurations, testing evidence, and documentation prepared for technical review and project handover.
